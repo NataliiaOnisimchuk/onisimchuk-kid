@@ -68,3 +68,76 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+
+/* ===== Практична робота №2 ===== */
+
+.registration-form {
+    background-color: #ffffff;
+    color: #263849;
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    margin: 40px auto;
+
+    box-sizing: border-box;
+}
+
+.registration-form h2 {
+    text-align: center;
+    color: #245a85;
+    margin-bottom: 25px;
+}
+
+.registration-form div {
+    margin-bottom: 15px;
+}
+
+.registration-form label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #263849;
+}
+
+.registration-form input:not([type="submit"]),
+.registration-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #263849;
+    box-sizing: border-box;
+}
+
+.registration-form input:focus,
+.registration-form select:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 5px rgba(49, 130, 206, 0.3);
+}
+
+.registration-form input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.registration-form input[type="submit"]:hover {
+    background-color: #245a85;
+}
+
