@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Plan</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="planner">
+
+    <header class="header">
+        <h1>WEEKLY PLAN</h1>
+
+        <div class="header-input">
+            <label>WEEK OF</label>
+            <input type="text">
+        </div>
+
+        <div class="header-input">
+            <label>HEALTHY HABIT</label>
+            <input type="text">
+        </div>
+
+        <div class="header-checks">
+            <label>
+                ROCKED IT
+                <input type="checkbox">
+            </label>
+
+            <label>
+                ROOM FOR IMPROVEMENT
+                <input type="checkbox">
+            </label>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+
+        <section>
+            <h3>TOP 3 GOALS</h3>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+        </section>
+
+        <section>
+            <h3>EVERYTHING ELSE</h3>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+        </section>
+
+        <section>
+            <h3>NEXT WEEK</h3>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+
+            <div class="task">
+                <input type="checkbox">
+                <input type="text">
+            </div>
+        </section>
+
+    </aside>
+
+    <main class="days">
+
+        <section class="day monday">
+            <h3>MONDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+        <section class="day tuesday">
+            <h3>TUESDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+        <section class="day wednesday">
+            <h3>WEDNESDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+        <section class="day thursday">
+            <h3>THURSDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+        <section class="day friday">
+            <h3>FRIDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+        <section class="day saturday">
+            <h3>SATURDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+        <section class="day sunday">
+            <h3>SUNDAY</h3>
+            <input type="checkbox">
+            <textarea></textarea>
+        </section>
+
+    </main>
+
+    <footer></footer>
+
+</div>
+
+<script>
+    // Збереження введених даних у браузері
+    const fields = document.querySelectorAll("input, textarea");
+
+    fields.forEach((field, index) => {
+        const key = "weekly-plan-" + index;
+
+        const saved = localStorage.getItem(key);
+
+        if (saved !== null) {
+            if (field.type === "checkbox") {
+                field.checked = saved === "true";
+            } else {
+                field.value = saved;
+            }
+        }
+
+        field.addEventListener("input", () => {
+            saveField(field, key);
+        });
+
+        field.addEventListener("change", () => {
+            saveField(field, key);
+        });
+    });
+
+    function saveField(field, key) {
+        if (field.type === "checkbox") {
+            localStorage.setItem(key, field.checked);
+        } else {
+            localStorage.setItem(key, field.value);
+        }
+    }
+</script>
+
+</body>
+</html>
