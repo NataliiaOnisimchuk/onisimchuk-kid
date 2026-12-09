@@ -1,0 +1,299 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f0f0f;
+    color: white;
+}
+
+.header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    background-color: #0f0f0f;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-left,
+.header-right,
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-left {
+    gap: 25px;
+}
+
+.menu-icon {
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.logo {
+    gap: 5px;
+    font-size: 21px;
+}
+
+.youtube-icon {
+    background-color: red;
+    color: white;
+    padding: 4px 7px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.search {
+    display: flex;
+    width: 45%;
+    max-width: 600px;
+}
+
+.search input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #444;
+    border-radius: 25px 0 0 25px;
+    background-color: #121212;
+    color: white;
+    font-size: 16px;
+}
+
+.search button {
+    width: 65px;
+    border: 1px solid #444;
+    border-radius: 0 25px 25px 0;
+    background-color: #272727;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.header-right {
+    gap: 25px;
+    font-size: 22px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #8e44ad;
+    font-size: 16px;
+}
+
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    height: calc(100vh - 65px);
+    padding: 15px;
+    position: sticky;
+    top: 65px;
+    overflow-y: auto;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    background-color: #272727;
+}
+
+.sidebar h3 {
+    font-size: 16px;
+    margin: 20px 12px;
+}
+
+.sidebar hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 15px 0;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 25px;
+}
+
+.categories {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.categories button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background-color: #272727;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background-color: #444;
+}
+
+.categories .active {
+    background-color: white;
+    color: black;
+}
+
+.video-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px 18px;
+}
+
+.video-card {
+    flex: 1 1 300px;
+    max-width: calc(33.333% - 12px);
+    min-width: 250px;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.thumbnail::before {
+    content: "▶";
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.thumbnail span {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.8);
+    font-size: 12px;
+}
+
+.thumb1 {
+    background: linear-gradient(135deg, #174a7e, #36a3c7);
+}
+
+.thumb2 {
+    background: linear-gradient(135deg, #632e8a, #bd6bc9);
+}
+
+.thumb3 {
+    background: linear-gradient(135deg, #a33b24, #e9a13a);
+}
+
+.thumb4 {
+    background: linear-gradient(135deg, #176b54, #56b99a);
+}
+
+.thumb5 {
+    background: linear-gradient(135deg, #33336b, #8585d8);
+}
+
+.thumb6 {
+    background: linear-gradient(135deg, #343434, #858585);
+}
+
+.video-info {
+    display: flex;
+    gap: 12px;
+    padding-top: 12px;
+}
+
+.channel-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #555;
+    font-weight: bold;
+}
+
+.video-info h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.video-info p {
+    margin: 4px 0;
+    color: #aaa;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .video-card {
+        max-width: calc(50% - 9px);
+    }
+
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .video-card {
+        max-width: 100%;
+    }
+
+    .header {
+        padding: 0 12px;
+    }
+
+    .search {
+        width: 45%;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+}
